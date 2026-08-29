@@ -1,0 +1,122 @@
+/* =============================================================================
+   app/globals.css   —  Tailwind v4 + the FMS theme tokens
+   Every colour used by the Admin and User pages is defined here, in light and
+   dark mode. Paste this over your existing app/globals.css.
+   ============================================================================= */
+
+@import "tailwindcss";
+
+:root {
+  /* surfaces */
+  --bg: #f4f6fa;
+  --surface: #ffffff;
+  --surface-2: #f8fafc;
+  --surface-3: #eef2f7;
+
+  /* borders */
+  --border: #dde3ec;
+  --border-light: #e8edf4;
+
+  /* text */
+  --text: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+  --text-faint: #94a3b8;
+
+  /* brand / states */
+  --primary: #2563eb;
+  --primary-bg: rgba(37, 99, 235, 0.08);
+  --success: #059669;
+  --danger: #dc2626;
+  --warning: #d97706;
+
+  /* sidebar */
+  --sidebar-bg: #101a2c;
+  --sidebar-text: rgba(255, 255, 255, 0.66);
+  --sidebar-text-active: #ffffff;
+  --sidebar-active-bg: rgba(37, 99, 235, 0.28);
+
+  /* next.js template compatibility */
+  --background: var(--bg);
+  --foreground: var(--text);
+}
+
+.dark {
+  --bg: #0b1120;
+  --surface: #121a2b;
+  --surface-2: #172136;
+  --surface-3: #1f2a41;
+
+  --border: #263349;
+  --border-light: #1f2b3f;
+
+  --text: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --text-faint: #64748b;
+
+  --primary: #60a5fa;
+  --primary-bg: rgba(96, 165, 250, 0.14);
+  --success: #34d399;
+  --danger: #f87171;
+  --warning: #fbbf24;
+
+  --sidebar-bg: #080d18;
+  --sidebar-text: rgba(255, 255, 255, 0.6);
+  --sidebar-text-active: #ffffff;
+  --sidebar-active-bg: rgba(96, 165, 250, 0.22);
+
+  --background: var(--bg);
+  --foreground: var(--text);
+}
+
+@theme inline {
+  --color-background: var(--bg);
+  --color-foreground: var(--text);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* focus ring for every input in the app */
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--primary) !important;
+  box-shadow: 0 0 0 3px var(--primary-bg);
+}
+
+/* thin scrollbars so the date columns stay tidy */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-faint);
+}
+
+/* date inputs stay readable in dark mode */
+.dark input[type="date"] {
+  color-scheme: dark;
+}
